@@ -76,7 +76,7 @@
 | C8 ◻部分 | LFP 低压零扭矩 | c769/c770 零扭矩状态机存在（152212/152260），进入=`Out_d && UnitDelay_ks==1 && 计数≥500`（上电 5 s），输出 `Veh_LimitSpd_flag_lm` **被用**（非无用）；电压/温度对调在上游条件，需再追 |
 | C9 ◻部分 | 显示 SOC 无效值处理 | 多处把常量 255 打包发出（9646 等，死区检查）；「聚合 SOC 无效→限 100」的那一处（charging 009.c:3585，切片内行号）未在全文坐实 |
 | C10 ✔核 | 续航无效值 4095 被降额系数乘 | 4095 出现在 7310/7383/8391/8464 等；1–5 包故障时乘 0.83/0.66/… | 发成 3398.9 等，不是无效码 |
-| C11 ✔核 | 0x2F IO 控制先回应后查错 + DID 判断漏洞 | 回调体**在应用层生成码**（33806）：`check_res=((did==33025)==(ctrl_param==3))`——DID 错且参数错时 `(false==false)=true` 照样通过并执行控制；`…IOControlPostiveResponse(…)` **先发正响应**，之后才查 0x31/0x13 发否定响应 | 33806 |
+| C11 ✔核 | 0x2F IO 控制先回应后查错 + DID 判断漏洞 | 回调体**在应用层生成码**（33806）：`check_res=((did==33025)==(ctrl_param==3))`——DID 错且参数错时 `(false==false)=true` 照样通过并执行控制；`…IOControlPostiveResponse(…)` **先发正响应**，之后才查 0x31/0x13 | 33806 | **前提**：0x2F 需 1 级安全 + 编程会话（Service_UDS.c），故要先解锁才可利用，可利用性中等 |
 | C12 ✔核 | 0x11 复位忙等 | 应用层 34856：`while(loopCond){ … F_Abstr_SoftReset(); }`——复位调用在 while 环内 | 另有 165820 一条是边沿触发（干净），34856 这条是忙等 |
 | C13 ✔核 | 软复位点无本地校验 | 54645：`if(trigger){ if(true==true){ F_Abstr_SoftReset(); }}`——复位处 `if(true==true)` 恒真，无会话/来源判断 | 触发源 `TmpRTBAtGeneralPowerControlOutp`（UDS 10 01 路） |
 | C14 ✔核 | 热管理 Run 状态无出口 | c247 里 ChrHi/ChrLo/Dis 各有出口转移，`IN_VdcThermRun` 不在任何出口转移的目标/源里；只有 initialize() 能复位 | 49343 起 |
