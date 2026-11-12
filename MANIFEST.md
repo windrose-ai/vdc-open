@@ -41,7 +41,11 @@ source**. They embed the EcoCoder/Simulink Coder runtime conventions.
    the cybersecurity type-approval file. Clear with homologation.
 3. **Diagnostic hardening.** The logic docs list diagnostic issues (e.g. a UDS routine
    that answers before validating). Decide whether to fix-then-publish or disclose.
-4. **Personal / customer data.** VINs, GPS boxes and per-truck configuration are stripped
-   from a public cut; confirm none remain.
+4. **Personal / customer data.** Verified clean 2026-11-12: no VINs, number plates,
+   e-mails, IPs or per-truck config in the payload. The 18 arrays once suspected of being
+   "GPS altitude boxes" are motor coast-down / road-load (`rtCP_Slid_Mot*_OuBiao`)
+   calibration curves, not coordinates; altitude and latitude appear only as runtime CAN
+   input variables, not stored routes. The a2l `SEED_KEY` block is empty and no seed-key
+   masks are present.
 5. **Licence choice.** `LICENSE` currently proposes Apache-2.0 (patent grant + attribution).
    Confirm or change.
