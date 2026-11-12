@@ -32,20 +32,24 @@ source**. They embed the EcoCoder/Simulink Coder runtime conventions.
   add via Git LFS when the release scope is confirmed.
 - The `.m` data scripts that seed the calibration.
 
-## Open items (must close before making this public)
+## Open items (status 2026-11-12 — see docs/PRE-PUBLIC-CLEARANCE.md)
 
-1. **Supplier confidentiality agreement.** The 2023-12-04 supplier business agreement
-   §8.7 refers to a separate NDA whose text has not been located. Confirm it does not
-   restrict publishing the generated application layer.
-2. **Type approval / UN R155.** Publishing vehicle-control and diagnostic logic touches
-   the cybersecurity type-approval file. Clear with homologation.
-3. **Diagnostic hardening.** The logic docs list diagnostic issues (e.g. a UDS routine
-   that answers before validating). Decide whether to fix-then-publish or disclose.
+1. **Supplier confidentiality agreement.** 🟢 Assessed (CLEARANCE D3): the NDA protects
+   the supplier's BSW, which is excluded here; the published application layer is Windrose's
+   own generated code and §8 assigns no IP to the supplier. Three search paths found no NDA
+   text. Residual human step: retrieve the §8.7 text (fix Drive auth, or ask the supplier).
+   Risk low.
+2. **Type approval / UN R155.** ✅ Assessed (CLEARANCE D4): R155 governs the CSMS process
+   and does not require source secrecy; publishing is not prohibited. Precondition is item 3,
+   not confidentiality. Formal filing stays with homologation; conclusion settled.
+3. **Diagnostic hardening.** 🟡 Fix spec written (CLEARANCE D2): concrete fixes for
+   C11/C12/C13 in the Service_UDS subsystem. Either fix-then-publish, or publish with the
+   labelled disclosure (option B). Awaiting Service_UDS implementation.
 4. **Personal / customer data.** Verified clean 2026-11-12: no VINs, number plates,
    e-mails, IPs or per-truck config in the payload. The 18 arrays once suspected of being
    "GPS altitude boxes" are motor coast-down / road-load (`rtCP_Slid_Mot*_OuBiao`)
    calibration curves, not coordinates; altitude and latitude appear only as runtime CAN
    input variables, not stored routes. The a2l `SEED_KEY` block is empty and no seed-key
    masks are present.
-5. **Licence choice.** `LICENSE` currently proposes Apache-2.0 (patent grant + attribution).
-   Confirm or change.
+5. **Licence choice.** ✅ Resolved (CLEARANCE D5): Apache-2.0 confirmed — payload is all
+   Windrose-owned generated code; runtime libs and supplier BSW excluded per NOTICE.

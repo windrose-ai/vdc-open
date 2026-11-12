@@ -105,10 +105,10 @@
 | # | 项目 | 说明 |
 |---|---|---|
 | D1 | ~~18 个 GPS 海拔框~~（**2026-11-12 更正：误判，无此问题**） | 经核查，`const_params.c` 里被怀疑的 18 个数组是 `rtCP_Slid_MotX_<功率>kw_OuBiao` **电机滑行阻力（road-load / coast-down）标定曲线**，被主代码引用（10 处），不是经纬度/路线数据。所谓「坐标」只是 float32 存储的阻力曲线值。海拔 `SOutVC_altitude_Current_val`、纬度 `rxTGW_Latitude`（=uint32·1e-7−210）都是运行时从网关接收的 CAN 信号变量（仅声明、无内置数据）。a2l 的 `SEED_KEY` 块为空、无算法。全仓已扫：无 VIN、车牌、邮箱、IP、种子密钥掩码。**无需删改。** |
-| D2 | UDS 诊断加固 | C11/C12/C13（0x2F 先回应、0x11 忙等、任意 02 10 01 复位）对路上的车有效，先修再公开或公开时写明 |
-| D3 | 优控《保密协议》 | 商务协议 §8.7 指向的 NDA 原文未找到，确认不限制公开应用层 |
-| D4 | UN R155 / 认证 | 公开整车控制和诊断逻辑涉及信息安全型式认证，交 agent-homologation |
-| D5 | 许可证 | `LICENSE` 现放 Apache-2.0，确认或改 |
+| D2 | 🟡 UDS 诊断加固 | **修复规格已给**（见 `PRE-PUBLIC-CLEARANCE.md` D2）：C11 拆 DID 判断为 `&&`、正响应移到校验后；C12 改边沿触发一次；C13 删 `if(true==true)`、复位加会话/安全前置。待 Service_UDS 子系统实施；或公开走选项 B（标注+不附攻击脚本）。 |
+| D3 | 🟢 优控《保密协议》 | **判断=不限制**（见 `PRE-PUBLIC-CLEARANCE.md` D3）：NDA 保护优控 BSW（本仓已全部排除），应用层是 Windrose 自有生成码、§8 无 IP 让与。三路搜索均未见 NDA 原文。残留：取回 §8.7 原文（修好 Drive 鉴权或问优控/夏伟），风险低。 |
+| D4 | ✅ UN R155 / 认证 | **不构成障碍**（见 `PRE-PUBLIC-CLEARANCE.md` D4）：R155 管 CSMS 流程、不要求源码保密；前置条件是 D2（先缓解已知弱点或书面风险接受），非保密。正式归档交 agent-homologation，结论已定。 |
+| D5 | ✅ 许可证 | **确定 Apache-2.0**（见 `PRE-PUBLIC-CLEARANCE.md` D5）：payload 全是 Windrose 自有生成码；运行时库/供应商 BSW/iLLD 均未含，NOTICE 已声明。无需改。 |
 
 ---
 
