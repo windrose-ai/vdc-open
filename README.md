@@ -19,6 +19,7 @@ truck derates on a fault.
 | `model-c/` | The generated C of the application layer (the control strategy itself) |
 | `calibration/` | The ASAP2 (`.a2l`) description of every calibration and measurement |
 | `docs/` | Plain-language walk-through of the logic, domain by domain |
+| `docs/discrepancy-register.md` | Every place the code differs from spec, or is disabled — review this before publishing |
 
 ## What is **not** here, and why
 
