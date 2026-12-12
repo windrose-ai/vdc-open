@@ -20,6 +20,7 @@ truck derates on a fault.
 | `calibration/` | The ASAP2 (`.a2l`) description of every calibration and measurement |
 | `docs/` | Plain-language walk-through of the logic, domain by domain |
 | `docs/discrepancy-register.md` | Every place the code differs from spec, or is disabled — review this before publishing |
+| `docs/variants.md` | Which VDC software lines exist, and which one of them is in this repository |
 
 ## What is **not** here, and why
 
